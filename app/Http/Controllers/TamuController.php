@@ -7,12 +7,28 @@ use Illuminate\Http\Request;
 
 class TamuController extends Controller
 {
-    // Menampilkan daftar tamu hari ini
+    // Menampilkan daftar tamu dan statistik kunjungan
     public function index(Request $request)
     {
+        // Statistik kunjungan hari ini
+        $totalHariIni = Tamu::whereDate('created_at', today())->count();
+
+        $totalMenunggu = Tamu::whereDate('created_at', today())
+            ->where('status', 'Menunggu')
+            ->count();
+
+        $totalDilayani = Tamu::whereDate('created_at', today())
+            ->where('status', 'Dilayani')
+            ->count();
+
+        $totalSelesai = Tamu::whereDate('created_at', today())
+            ->where('status', 'Selesai')
+            ->count();
+
+        // Query daftar tamu hari ini
         $query = Tamu::whereDate('created_at', today());
 
-        // Pencarian data tamu
+        // Pencarian berdasarkan nama atau instansi
         if ($request->filled('search')) {
             $search = $request->search;
 
@@ -22,13 +38,24 @@ class TamuController extends Controller
             });
         }
 
-        // Menampilkan data terbaru, 10 data per halaman
+        // Filter berdasarkan status
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        // Menampilkan 10 data per halaman
         $tamus = $query->latest()->paginate(10)->withQueryString();
 
-        return view('tamu.index', compact('tamus'));
+        return view('tamu.index', compact(
+            'tamus',
+            'totalHariIni',
+            'totalMenunggu',
+            'totalDilayani',
+            'totalSelesai'
+        ));
     }
 
-    // Menyimpan data tamu
+    // Menyimpan data tamu baru
     public function store(Request $request)
     {
         $validated = $request->validate([
