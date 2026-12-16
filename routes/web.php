@@ -1,22 +1,17 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TamuController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [TamuController::class, 'index'])->name('tamu.index');
 
 Route::get('/tamu/create', function () {
     return view('tamu.create');
 })->name('tamu.create');
 
-Route::get('/tamu', function () {
-    return view('tamu.index');
-})->name('tamu.index');
+Route::post('/tamu', [TamuController::class, 'store'])->name('tamu.store');
 
-// Route sementara untuk form
-Route::post('/tamu', function () {
-    return redirect()
-        ->route('tamu.create')
-        ->with('success', 'Form berhasil dikirim (uji coba).');
-})->name('tamu.store');
+Route::patch('/tamu/{tamu}/status', [TamuController::class, 'updateStatus'])->name('tamu.updateStatus');
+
+Route::delete('/tamu/{tamu}', [TamuController::class, 'destroy'])->name('tamu.destroy');
