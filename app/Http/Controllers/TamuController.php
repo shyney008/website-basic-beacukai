@@ -67,7 +67,7 @@ class TamuController extends Controller
 
         Tamu::create($validated);
 
-        return redirect()->back()->with(
+        return redirect()->route('tamu.index')->with(
             'success',
             'Data tamu berhasil disimpan.'
         );
@@ -93,9 +93,28 @@ class TamuController extends Controller
     {
         $tamu->delete();
 
-        return redirect()->back()->with(
+        return redirect()->route('tamu.index')->with(
             'success',
             'Data tamu berhasil dihapus.'
         );
+    }
+
+    public function edit(Tamu $tamu)
+    {
+        return view('tamu.edit', compact('tamu'));
+    }
+
+    public function update(Request $request, Tamu $tamu)
+    {
+        $validated = $request->validate([
+            'nama' => 'required|string|max:255',
+            'instansi' => 'required|string|max:255',
+            'keperluan' => 'required|string',
+            'seksi_tujuan' => 'required|string|max:255',
+            'status' => 'required|in:Menunggu,Dilayani,Selesai',
+        ]);
+        $tamu->update($validated);
+
+        return redirect()->route('tamu.index')->with('success', 'Data kunjungan berhasil diperbarui.');
     }
 }

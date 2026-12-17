@@ -10,7 +10,16 @@
         <h1>Form Buku Tamu</h1>
         <p>Silakan lengkapi data diri Anda sebelum melakukan kunjungan.</p>
     </div>
-    <div class="heading-icon">✎</div>
+
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+        @auth
+            <a href="{{ route('tamu.index') }}" class="btn-secondary">
+                ← Kembali ke Daftar Kunjungan
+            </a>
+        @endauth
+
+        <div class="heading-icon">✎</div>
+    </div>
 </section>
 
 <div class="form-card">

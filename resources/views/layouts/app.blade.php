@@ -7,11 +7,10 @@
     <title>@yield('title', 'Buku Tamu Bea Cukai')</title>
 
     @vite([
-    'resources/css/app.css',
-    'resources/css/tamu.css',
-    'resources/js/app.js'
+        'resources/css/app.css',
+        'resources/css/tamu.css',
+        'resources/js/app.js'
     ])
-
 </head>
 <body>
 
@@ -25,15 +24,34 @@
         </div>
 
         <nav class="navigation">
-            <a href="{{ route('tamu.create') }}"
-               class="{{ request()->routeIs('tamu.create') ? 'active' : '' }}">
-                Form Tamu
-            </a>
+            @auth
+                <a href="{{ route('tamu.create') }}"
+                   class="{{ request()->routeIs('tamu.create') ? 'active' : '' }}">
+                    Form Tamu
+                </a>
 
-            <a href="{{ route('tamu.index') }}"
-               class="{{ request()->routeIs('tamu.index') ? 'active' : '' }}">
-                Daftar Kunjungan
-            </a>
+                <a href="{{ route('tamu.index') }}"
+                   class="{{ request()->routeIs('tamu.index') ? 'active' : '' }}">
+                    Daftar Kunjungan
+                </a>
+
+                <a href="{{ route('tamu.rekap') }}"
+                   class="{{ request()->routeIs('tamu.rekap') ? 'active' : '' }}">
+                    Rekap
+                </a>
+
+                <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+                    @csrf
+                    <button type="submit" class="btn-secondary" style="cursor: pointer;">
+                        Logout
+                    </button>
+                </form>
+            @else
+                <a href="{{ route('login') }}"
+                   class="{{ request()->routeIs('login') ? 'active' : '' }}">
+                    Login Petugas
+                </a>
+            @endauth
         </nav>
     </header>
 
